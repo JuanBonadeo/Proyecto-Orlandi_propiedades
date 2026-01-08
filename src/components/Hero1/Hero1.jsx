@@ -21,7 +21,7 @@ const Hero1 = () => {
         <Carousel.Item className='Hero1Container'>
           <img
             className="imgHero1"
-            src='https://firebasestorage.googleapis.com/v0/b/orlandi-propiedades.appspot.com/o/foto1.png?alt=media&token=555e2122-cf6a-4a38-9c81-a5a71c9985ec'
+            src='https://res.cloudinary.com/do36rxfoe/image/upload/v1767885427/orlandi/static/foto1.png'
             alt="First-slide"
           />
           

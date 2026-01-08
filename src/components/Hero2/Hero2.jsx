@@ -13,7 +13,7 @@ export const Hero2 = () => {
       transition={{ duration: 4, delay: 1, type: "spring", stiffness: 160, damping: 20 }}
     >
       <img
-        src='https://firebasestorage.googleapis.com/v0/b/orlandi-propiedades.appspot.com/o/OIP.jpg?alt=media&token=e3106cb8-32b2-4e63-b8c4-e58712ef75e9'
+        src='https://res.cloudinary.com/do36rxfoe/image/upload/v1767885429/orlandi/static/OIP.jpg'
         alt='inmobiliaria'
         className='combosImg'
       />

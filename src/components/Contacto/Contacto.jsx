@@ -52,7 +52,7 @@ export const Contacto = () => {
 
     return (
         <>
-            <Hero4 title="Contacto" img="https://firebasestorage.googleapis.com/v0/b/orlandi-propiedades.appspot.com/o/contact.jpg?alt=media&token=44653b30-2a50-43d6-b26b-a77fae464e71" />
+            <Hero4 title="Contacto" img="https://res.cloudinary.com/do36rxfoe/image/upload/v1767885430/orlandi/static/contact.jpg" />
             <div className='contactoContainer'>
                 <motion.form className='contactForm'
                     initial={{ opacity: 0 }}

@@ -6,7 +6,7 @@ import ProductsContainer from '../ProductsContainer/ProductsContainer'
 const ComprarRurales = () => {
   return (
     <>
-      <Hero4 title="Propiedades Rurales" img="https://firebasestorage.googleapis.com/v0/b/orlandi-propiedades.appspot.com/o/heroComprarRurales.jpg?alt=media&token=7459e447-ed2d-4f41-b457-442cd6c21807" />
+      <Hero4 title="Propiedades Rurales" img="https://res.cloudinary.com/do36rxfoe/image/upload/v1767885438/orlandi/static/heroComprarRurales.jpg" />
       <div className="comprarContainer">
         <ProductsContainer categoria='campos' />
       </div>

@@ -7,7 +7,7 @@ import { motion } from 'framer-motion'
 export const Nosotros = () => {
   return (
     <>
-      <Hero4 title="Orlandi Inmobliaria" img="https://firebasestorage.googleapis.com/v0/b/orlandi-propiedades.appspot.com/o/nosotros%20(1).png?alt=media&token=b2333d06-827f-4fc7-b9b9-29cac5a4de6e" />
+      <Hero4 title="Orlandi Inmobliaria" img="https://res.cloudinary.com/do36rxfoe/image/upload/v1767885431/orlandi/static/nosotros-201.png" />
       <div className="nosotrosContainer">
         <motion.h1 initial={{ opacity: 0, x: -100 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1 }} className="nosotrosTitle"
         
