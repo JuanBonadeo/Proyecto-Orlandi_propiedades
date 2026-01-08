@@ -2,8 +2,8 @@ import React from 'react'
 import './Admin.css'
 import { useState, useEffect } from 'react'
 import { collection, addDoc, setDoc, doc } from 'firebase/firestore'
-import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
-import { db, storage } from '../../services/firebase/firebaseConfig'
+import { db } from '../../services/firebase/firebaseConfig'
+import { uploadImageToCloudinary } from '../../services/cloudinary/cloudinaryService'
 import Swal from 'sweetalert2';
 
 
@@ -171,67 +171,86 @@ export const Admin = () => {
         }
 
         const nombreProducto = nombre.toUpperCase().replace(/\s+/g, '-');
-        const productFolderRef = ref(storage, `propiedades/${category}/${nombre}`);
 
         let imageUrl1 = '';
         if (image1) {
-            const image1Ref = ref(productFolderRef, image1.name);
-            await uploadBytesResumable(image1Ref, image1);
-            imageUrl1 = await getDownloadURL(image1Ref);
+            try {
+                imageUrl1 = await uploadImageToCloudinary(image1, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image1:', error);
+            }
         }
         let imageUrl2 = '';
         if (image2) {
-            const image2Ref = ref(productFolderRef, image2.name);
-            await uploadBytesResumable(image2Ref, image2);
-            imageUrl2 = await getDownloadURL(image2Ref);
+            try {
+                imageUrl2 = await uploadImageToCloudinary(image2, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image2:', error);
+            }
         }
         let imageUrl3 = '';
         if (image3) {
-            const image3Ref = ref(productFolderRef, image3.name);
-            await uploadBytesResumable(image3Ref, image3);
-            imageUrl3 = await getDownloadURL(image3Ref);
+            try {
+                imageUrl3 = await uploadImageToCloudinary(image3, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image3:', error);
+            }
         }
         let imageUrl4 = '';
         if (image4) {
-            const image4Ref = ref(productFolderRef, image4.name);
-            await uploadBytesResumable(image4Ref, image4);
-            imageUrl4 = await getDownloadURL(image4Ref);
+            try {
+                imageUrl4 = await uploadImageToCloudinary(image4, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image4:', error);
+            }
         }
         let imageUrl5 = '';
         if (image5) {
-            const image5Ref = ref(productFolderRef, image5.name);
-            await uploadBytesResumable(image5Ref, image5);
-            imageUrl5 = await getDownloadURL(image5Ref);
+            try {
+                imageUrl5 = await uploadImageToCloudinary(image5, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image5:', error);
+            }
         }
         let imageUrl6 = '';
         if (image6) {
-            const image6Ref = ref(productFolderRef, image6.name);
-            await uploadBytesResumable(image6Ref, image6);
-            imageUrl6 = await getDownloadURL(image6Ref);
+            try {
+                imageUrl6 = await uploadImageToCloudinary(image6, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image6:', error);
+            }
         }
         let imageUrl7 = '';
         if (image7) {
-            const image7Ref = ref(productFolderRef, image7.name);
-            await uploadBytesResumable(image7Ref, image7);
-            imageUrl7 = await getDownloadURL(image7Ref);
+            try {
+                imageUrl7 = await uploadImageToCloudinary(image7, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image7:', error);
+            }
         }
         let imageUrl8 = '';
         if (image8) {
-            const image8Ref = ref(productFolderRef, image8.name);
-            await uploadBytesResumable(image8Ref, image8);
-            imageUrl8 = await getDownloadURL(image8Ref);
+            try {
+                imageUrl8 = await uploadImageToCloudinary(image8, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image8:', error);
+            }
         }
         let imageUrl9 = '';
         if (image9) {
-            const image9Ref = ref(productFolderRef, image9.name);
-            await uploadBytesResumable(image9Ref, image9);
-            imageUrl9 = await getDownloadURL(image9Ref);
+            try {
+                imageUrl9 = await uploadImageToCloudinary(image9, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image9:', error);
+            }
         }
         let imageUrl10 = '';
         if (image10) {
-            const image10Ref = ref(productFolderRef, image10.name);
-            await uploadBytesResumable(image10Ref, image10);
-            imageUrl10 = await getDownloadURL(image10Ref);
+            try {
+                imageUrl10 = await uploadImageToCloudinary(image10, `propiedades/${category}/${nombre}`);
+            } catch (error) {
+                console.error('Error uploading image10:', error);
+            }
         }
 
 
