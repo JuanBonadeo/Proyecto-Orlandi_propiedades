@@ -1,7 +1,7 @@
-# Cloudinary Service
-# Este servicio proporciona utilidades para trabajar con Cloudinary
+// Cloudinary Service
+// Este servicio proporciona utilidades para trabajar con Cloudinary
 
-import { v2 as cloudinary } from 'cloudinary';
+// import { v2 as cloudinary } from 'cloudinary';
 
 // Configurar Cloudinary (usar variables de entorno)
 export const cloudinaryConfig = {
