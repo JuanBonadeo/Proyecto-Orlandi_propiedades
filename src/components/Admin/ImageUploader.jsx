@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react';
 import Swal from 'sweetalert2';
+import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import StarIcon from '@mui/icons-material/Star';
+import CloseIcon from '@mui/icons-material/Close';
 
 const MAX_SIZE_MB = 8;
 
@@ -116,7 +121,9 @@ export default function ImageUploader({ images, onChange, max = 10 }) {
           if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click();
         }}
       >
-        <div>📷 Hacé clic para elegir fotos</div>
+        <div className="uploader__dropTitle">
+          <AddPhotoAlternateOutlinedIcon /> Hacé clic para elegir fotos
+        </div>
         <div className="uploader__hint">
           Hasta {max} fotos. La primera es la portada.
         </div>
@@ -147,7 +154,7 @@ export default function ImageUploader({ images, onChange, max = 10 }) {
                   onClick={() => move(index, -1)}
                   disabled={index === 0}
                 >
-                  ◀
+                  <ChevronLeftIcon fontSize="small" />
                 </button>
                 <button
                   type="button"
@@ -156,7 +163,7 @@ export default function ImageUploader({ images, onChange, max = 10 }) {
                   onClick={() => makeCover(index)}
                   disabled={index === 0}
                 >
-                  ★
+                  <StarIcon fontSize="small" />
                 </button>
                 <button
                   type="button"
@@ -165,7 +172,7 @@ export default function ImageUploader({ images, onChange, max = 10 }) {
                   onClick={() => move(index, 1)}
                   disabled={index === images.length - 1}
                 >
-                  ▶
+                  <ChevronRightIcon fontSize="small" />
                 </button>
                 <button
                   type="button"
@@ -173,7 +180,7 @@ export default function ImageUploader({ images, onChange, max = 10 }) {
                   title="Quitar"
                   onClick={() => remove(index)}
                 >
-                  ✕
+                  <CloseIcon fontSize="small" />
                 </button>
               </div>
             </div>
