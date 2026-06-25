@@ -5,17 +5,11 @@ import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import StarIcon from '@mui/icons-material/Star';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from '@mui/icons-material/Search';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import formatearMoneda from '../../services/formatearMoneda';
-import {
-  setDisponible,
-  setDestacado,
-  eliminarPropiedad,
-} from '../../services/propiedadesService';
+import { setDestacado, eliminarPropiedad } from '../../services/propiedadesService';
 import './adminPanel.css';
 
 const CATEGORIAS = ['casas', 'departamentos', 'locales', 'terrenos', 'campos'];
@@ -60,20 +54,6 @@ export default function PropertyList({
       return coincideNombre && coincideCat;
     });
   }, [propiedades, busqueda, categoria]);
-
-  // Cambio de estado disponible/vendida con actualización optimista.
-  const toggleEstado = async (p) => {
-    const nuevo = !p.stock;
-    onMutateLocal(p.id, { stock: nuevo });
-    try {
-      await setDisponible(p.id, nuevo);
-      toastOk(nuevo ? 'Marcada como disponible' : 'Marcada como vendida');
-    } catch (err) {
-      console.error(err);
-      onMutateLocal(p.id, { stock: p.stock }); // revertir
-      toastError('No se pudo actualizar');
-    }
-  };
 
   const toggleDestacado = async (p) => {
     const nuevo = !p.destacados;
@@ -188,22 +168,9 @@ export default function PropertyList({
                   </td>
                   <td data-label="Precio">{formatearMoneda(p.precio)}</td>
                   <td data-label="Estado">
-                    <Tooltip
-                      title={p.stock ? 'Tocá para marcar vendida' : 'Tocá para marcar disponible'}
-                      arrow
-                    >
-                      <button
-                        className={`statusToggle ${p.stock ? 'is-ok' : 'is-sold'}`}
-                        onClick={() => toggleEstado(p)}
-                      >
-                        {p.stock ? (
-                          <CheckCircleIcon fontSize="small" />
-                        ) : (
-                          <SellOutlinedIcon fontSize="small" />
-                        )}
-                        {p.stock ? 'Disponible' : 'Vendida'}
-                      </button>
-                    </Tooltip>
+                    <span className={`badge ${p.stock ? 'badge--ok' : 'badge--sold'}`}>
+                      {p.stock ? 'Disponible' : 'Vendida'}
+                    </span>
                   </td>
                   <td data-label="Acciones">
                     <div className="adminTable__actions">

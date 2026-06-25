@@ -354,17 +354,22 @@
   justify-content: flex-end;
 }
 
-/* ===== Badges ===== */
+/* ===== Badges (alto contraste, legibles) ===== */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
 }
-.badge--cat { background: #e0e7ff; color: #3730a3; text-transform: capitalize; }
+.badge--cat { background: #e0e7ff; color: #312e81; border-color: #c7d2fe; text-transform: capitalize; }
+.badge--ok { background: #dcfce7; color: #15803d; border-color: #86efac; }
+.badge--sold { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.badge--star { background: #fef3c7; color: #b45309; border-color: #fde68a; }
 
 /* ===== Estados ===== */
 .adminState {
@@ -392,6 +397,36 @@
   box-shadow: var(--admin-shadow);
   padding: 1.5rem;
 }
+
+.propertyForm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.propertyForm__head h2 { margin: 0; font-size: 1.2rem; }
+
+.propertyForm__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+  color: var(--admin-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.propertyForm__close:hover:not(:disabled) {
+  background: #fef2f2;
+  color: var(--admin-danger);
+  border-color: #fecaca;
+}
+.propertyForm__close:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .propertyForm__grid {
   display: grid;

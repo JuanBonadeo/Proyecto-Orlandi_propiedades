@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Swal from 'sweetalert2';
+import CloseIcon from '@mui/icons-material/Close';
 import ImageUploader from './ImageUploader';
 import PropertyPreview from './PropertyPreview';
 import {
@@ -205,9 +206,19 @@ export default function PropertyForm({ propiedad, onSaved, onCancel }) {
   return (
     <div className="propertyForm__layout">
       <form className="propertyForm propertyForm__main" onSubmit={handleSubmit} noValidate>
-        <h2 style={{ marginTop: 0 }}>
-          {esEdicion ? 'Editar propiedad' : 'Nueva propiedad'}
-        </h2>
+        <div className="propertyForm__head">
+          <h2>{esEdicion ? 'Editar propiedad' : 'Nueva propiedad'}</h2>
+          <button
+            type="button"
+            className="propertyForm__close"
+            onClick={onCancel}
+            disabled={guardando}
+            aria-label="Cerrar"
+            title="Cerrar"
+          >
+            <CloseIcon />
+          </button>
+        </div>
 
         <div className="propertyForm__grid">
           <div className="field propertyForm__full">
