@@ -43,9 +43,15 @@ const usaSubcategoria = (c) => (SUBCATEGORIAS[c] || []).length > 0;
 function imagenesDesdePropiedad(p) {
   if (!p) return [];
   const arr = [];
+  const vistas = new Set();
   for (let i = 1; i <= 10; i++) {
     const url = p[`img${i}`];
-    if (url) arr.push({ tipo: 'existente', url, id: `exist-${i}` });
+    // Ignora campos vacíos y evita repetir la misma URL: algunas propiedades
+    // viejas tienen la misma imagen cargada en varios campos img1..img10.
+    if (url && !vistas.has(url)) {
+      vistas.add(url);
+      arr.push({ tipo: 'existente', url, id: `exist-${i}` });
+    }
   }
   return arr;
 }

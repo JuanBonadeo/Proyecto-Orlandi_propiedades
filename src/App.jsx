@@ -1,5 +1,5 @@
 import './App.css'
-import {HashRouter as BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import {HashRouter as BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/NavBar/NavBar'
 import HomeView from './components/HomeView/HomeView'
 import WspButton from './components/WspButton/WspButton'
@@ -19,19 +19,21 @@ import ComprarRurales from './components/ComprarRurales/ComprarRurales'
 import { Contacto } from './components/Contacto/Contacto'
 import { Nosotros } from './components/Nosotros/Nosotros'
 
-function App() {
+// El navbar, el botón de WhatsApp y el footer son del sitio público.
+// En el panel de administración no se muestran.
+function AppShell() {
+  const { pathname } = useLocation();
+  const esAdmin = pathname.startsWith('/admin');
 
   return (
-    <div className='App'>
-    <AuthProvider>
-    <BrowserRouter>
-      <Header/> 
+    <>
+      {!esAdmin && <Header />}
       <div className="contain">
         <Routes>
           <Route path="/" element={<HomeView/>}/>
             <Route path="/producto/:productId" element={<ProductInfoView/>}/>
           <Route path="/vender" element={<Vender/>}/>
-          
+
             {/* <Route path="/comprar/urbana/subcategoria/:subCategoriaId" element={<Comprar/>}/> */}
 
           <Route path="/comprar/rurales" element={<ComprarRurales/>}/>
@@ -46,16 +48,26 @@ function App() {
           <Route path="/comprar/terrenos" element={<ComprarTerrenos/>}/>
           <Route path="/comprar/destacadas/:page" element={<ComprarDestacadas/>}/>
           <Route path="/comprar/destacadas" element={<ComprarDestacadas/>}/>
-          
+
           <Route path="/admin" element={<ProtectedRoute><AdminPanel/></ProtectedRoute>}/>
           <Route path="/contacto" element={<Contacto/>}/>
           <Route path="/nosotros" element={<Nosotros/>}/>
 
-
-        </Routes>  
+        </Routes>
       </div>
-      <WspButton/>
-      <Footer/>
+      {!esAdmin && <WspButton/>}
+      {!esAdmin && <Footer/>}
+    </>
+  );
+}
+
+function App() {
+
+  return (
+    <div className='App'>
+    <AuthProvider>
+    <BrowserRouter>
+      <AppShell/>
     </BrowserRouter>
     </AuthProvider>
     </div>
