@@ -6,7 +6,9 @@ import WspButton from './components/WspButton/WspButton'
 import Footer from './components/Footer/Footer'
 import ProductInfoView from './components/ProductInfo/ProudctInfoView'
 import ProductsContainer from './components/ProductsContainer/ProductsContainer'
-import Admin from './components/Admin/Admin'
+import AdminPanel from './components/Admin/AdminPanel'
+import ProtectedRoute from './components/Admin/ProtectedRoute'
+import { AuthProvider } from './context/AuthContext'
 import Vender from './components/Vender/Vender'
 import ComprarCasas from './components/ComprarCasas/ComprarCasas'
 import ComprarDeptos from './components/ComprarDeptos/ComprarDeptos'
@@ -21,6 +23,7 @@ function App() {
 
   return (
     <div className='App'>
+    <AuthProvider>
     <BrowserRouter>
       <Header/> 
       <div className="contain">
@@ -44,7 +47,7 @@ function App() {
           <Route path="/comprar/destacadas/:page" element={<ComprarDestacadas/>}/>
           <Route path="/comprar/destacadas" element={<ComprarDestacadas/>}/>
           
-          <Route path="/admin123" element={<Admin/>}/>
+          <Route path="/admin" element={<ProtectedRoute><AdminPanel/></ProtectedRoute>}/>
           <Route path="/contacto" element={<Contacto/>}/>
           <Route path="/nosotros" element={<Nosotros/>}/>
 
@@ -54,6 +57,7 @@ function App() {
       <WspButton/>
       <Footer/>
     </BrowserRouter>
+    </AuthProvider>
     </div>
   )
 }

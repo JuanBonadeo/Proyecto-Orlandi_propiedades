@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Propiedades: cualquiera puede leer (lo necesita el sitio público);
+    // solo usuarios autenticados pueden crear, editar o borrar.
+    match /propiedades/{propiedadId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Resto de colecciones: cerrado por defecto (defensa en profundidad).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

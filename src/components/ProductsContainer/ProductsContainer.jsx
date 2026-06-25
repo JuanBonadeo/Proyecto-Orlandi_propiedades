@@ -108,7 +108,7 @@ export default function ProductsContainer(props) {
   if (products.length === 0) {
     return (
       <div className="gridCont">
-        <div className="side"><SideBar /></div>
+        <div className="side"><SideBar filters={filters} setFilters={setFilters} categoria={categoriaId} show={show} setShow={setShow} /></div>
         <motion.h1
           className='noProducts'
           initial={{ opacity: 0, scale: 0 }}

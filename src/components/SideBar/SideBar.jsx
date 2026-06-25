@@ -8,7 +8,7 @@ import Modal from 'react-bootstrap/Modal';
 
 
 export const SideBar = ({ filters, setFilters, categoria, show, setShow }) => {
-    const { minPrice, maxPrice, minSup, maxSup, ambientes, tipo } = filters;
+    const { minPrice, maxPrice, minSup, maxSup, ambientes, tipo } = filters || {};
     const [minPriceValue, setMinPriceValue] = useState([]);
     const [maxPriceValue, setMaxPriceValue] = useState([]);
     const [minSupValue, setMinSupValue] = useState([]);
