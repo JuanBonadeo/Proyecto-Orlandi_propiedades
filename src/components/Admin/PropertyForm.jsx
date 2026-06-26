@@ -189,10 +189,20 @@ export default function PropertyForm({ propiedad, onSaved, onCancel }) {
       onSaved?.();
     } catch (err) {
       console.error('Error al guardar la propiedad:', err);
+      const code = err?.code || '';
+      let detalle;
+      if (code === 'permission-denied' || code === 'unauthenticated') {
+        detalle =
+          'No tenés permisos para guardar. Cerrá sesión, volvé a entrar y verificá que las reglas de Firestore estén publicadas.';
+      } else if (err?.message) {
+        detalle = err.message;
+      } else {
+        detalle = 'Revisá tu conexión e intentá de nuevo.';
+      }
       Swal.fire({
         icon: 'error',
         title: 'No se pudo guardar',
-        text: 'Revisá tu conexión e intentá de nuevo. Los datos del formulario siguen acá.',
+        text: `${detalle} (Los datos del formulario siguen acá.)`,
       });
     } finally {
       setGuardando(false);

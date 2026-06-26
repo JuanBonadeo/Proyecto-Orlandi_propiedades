@@ -64,30 +64,48 @@ export function getCloudinaryUrl(publicId, options = {}) {
  * @returns {Promise<string>} - URL segura de la imagen en Cloudinary
  */
 export async function uploadImageToCloudinary(file, folder = 'orlandi') {
+  const cloudName = cloudinaryConfig.cloudName;
+  const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+
+  // Configuración faltante: típico en producción si no se cargaron las
+  // variables de entorno VITE_CLOUDINARY_* en el hosting.
+  if (!cloudName || !uploadPreset) {
+    throw new Error(
+      'Cloudinary no está configurado: faltan VITE_CLOUDINARY_CLOUD_NAME y/o VITE_CLOUDINARY_UPLOAD_PRESET.'
+    );
+  }
+
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+  formData.append('upload_preset', uploadPreset);
   formData.append('folder', folder);
 
+  let response;
   try {
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/image/upload`,
-      {
-        method: 'POST',
-        body: formData
-      }
+    response = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+      { method: 'POST', body: formData }
     );
-
-    if (!response.ok) {
-      throw new Error(`Upload failed: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data.secure_url;
-  } catch (error) {
-    console.error('Error uploading to Cloudinary:', error);
-    throw error;
+  } catch (networkError) {
+    console.error('Error de red al subir a Cloudinary:', networkError);
+    throw new Error('No se pudo conectar con Cloudinary. Revisá la conexión.');
   }
+
+  if (!response.ok) {
+    // Cloudinary devuelve el motivo real en { error: { message } }.
+    let detalle = `HTTP ${response.status}`;
+    try {
+      const errData = await response.json();
+      if (errData?.error?.message) detalle = errData.error.message;
+    } catch (_) {
+      /* respuesta sin cuerpo JSON */
+    }
+    console.error('Cloudinary rechazó la subida:', detalle);
+    throw new Error(`Cloudinary rechazó la imagen: ${detalle}`);
+  }
+
+  const data = await response.json();
+  return data.secure_url;
 }
 
 /**
